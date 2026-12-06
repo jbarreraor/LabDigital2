@@ -56,7 +56,7 @@ Diseñar e implementar en FPGA un prototipo para monitorear el consumo de agua y
 ### 3.1 Arquitectura General y Diagrama de Bloques
 
 
-![Diagrama de bloques del sistema completo: Hidraulico y eléctrico.](img/Diagrama de bloques.jpeg)
+![Diagrama de bloques del sistema completo: Hidraulico y eléctrico](img/Diagrama de bloques.jpeg)
 
 
 ### 3.2 Máquinas de Estados (FSM / ASM) y Diagramas de Flujo
