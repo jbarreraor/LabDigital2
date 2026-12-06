@@ -24,7 +24,13 @@ Sistema de medición y control de agua para el consumo domestico, implementado e
 El proyecto fue pensado como una solución al problema meteorologico denominado super niño, que afecta a los paises del Caribe suramericano, especialmente Colombia, donde su infraestructura energetica depende en una gran medida de la generación hidroelectrica, por ello se propuso un sistema que permita medir y controlar el abastecimiento de un hogar con el fin de reducir el desperdicio de agua y poder tener un control efectivo sobre la distribución  de agua.
 
 ### Funcionalidades principales
-- Funcionalidad 1:Medir el nivel de tanque y caudal de una tuberia.
+- Funcionalidad 1: Medir el nivel de tanque y caudal de una tuberia.
+- Funcionalidad 2: Comparar las distintas mediciones para lograr un monitoreo del consumo y fugas de agua.
+- Funcionalidad 3: Tener control sobre las bombas de suministro y ofrecer información sobre el estado de estas.
+- Funcionalidad 4: A partir de las mediciones, poder identificar si hay una posible fuga del sistema, esto mediante una medición diferencial.
+- Funcionalidad 5: Generar alertas tanto visuales como auditivas que permitan dar a conocer al usuario que se detectó una fuga.
+- Funcionalidad 6: Cortar el suministro de agua en caso de que se detecte una fuga.
+- Funcionalidad 7: Poder controlar el llenado y el rellenado de los suministros de agua, manual y automaticamente.
 
 ---
 
