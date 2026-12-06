@@ -71,7 +71,7 @@ El proyecto fue pensado como una solución al problema meteorologico denominado 
 ## 5. Resultados
 
 ### 5.1 Video de Funcionamiento
-- **Enlace al video:** [
+- **Enlace al video:** 
 
 
 ## 6. Conclusiones
