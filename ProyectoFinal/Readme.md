@@ -257,19 +257,12 @@ La pantalla OLED y la comunicación UART facilitaron el seguimiento de las varia
 En la siguiente tabla se resume el comportamiento funcional implementado en el sistema:
 
 | Condición de operación | Bombas de circulación | Bomba de llenado | Estado del sistema |
-
 | :--- | :---: | :---: | :--- |
-
 | Estabilización inicial (10 s) | ON | OFF | INICIALIZACIÓN |
-
-| Diferencia de caudal inferior al 50 % | ON | OFF | NORMAL |
-
-| Diferencia de caudal igual o superior al 50 % | OFF | OFF | FUGA DETECTADA |
-
+| Diferencia de caudal inferior al 50 % durante la operación normal | ON | OFF | NORMAL |
+| Diferencia de caudal igual o superior al 50 % durante la operación normal | OFF | OFF | FUGA DETECTADA |
 | Activación de `BTN0` después de una fuga | OFF | ON | LLENANDO |
-
 | Distancia válida igual o inferior a 1.7 cm durante el llenado | ON | OFF | NORMAL |
-
 | Activación de `BTN1` | ON | OFF | NORMAL |
 
 La implementación de estas funcionalidades permite demostrar el alcance del prototipo como una alternativa para el monitoreo y control automatizado de sistemas de distribución de agua a pequeña escala.
@@ -279,23 +272,14 @@ La implementación de estas funcionalidades permite demostrar el alcance del pro
 A partir de las funcionalidades desarrolladas, se estableció la siguiente relación entre los objetivos planteados inicialmente y los resultados de la implementación:
 
 | Objetivo planteado | Resultado de la implementación |
-
 | :--- | :--- |
-
 | Medición del nivel del tanque | Medición de la distancia entre el sensor ultrasónico y la superficie del agua. |
-
 | Medición del caudal en diferentes puntos | Adquisición y procesamiento de las señales digitales de dos caudalímetros YF-S201. |
-
 | Monitoreo del consumo de agua | Cálculo del caudal instantáneo y del volumen acumulado de agua que circula por los sensores. |
-
-| Monitoreo del estado de las bombas | Registro y visualización del estado lógico de activación de los actuadores. |
-
+| Monitoreo del estado de las bombas | Registro del estado lógico de activación de los actuadores y visualización del estado de la bomba de llenado. |
 | Detección de posibles fugas | Comparación porcentual de los caudales mediante un umbral configurable en el código. |
-
 | Generación de alertas visuales y auditivas | Visualización del estado del sistema mediante la pantalla OLED y generación de una alerta sonora mediante el buzzer. |
-
 | Corte automático del suministro | Desactivación automática de las bombas de circulación ante la detección de una posible fuga. |
-
 | Control del almacenamiento de agua | Activación manual y desactivación automática de la bomba de llenado según el nivel establecido. |
 
 De esta manera, el prototipo integra las funcionalidades propuestas en los objetivos iniciales, constituyendo una base para el desarrollo de sistemas de monitoreo y control de agua de mayor alcance.
