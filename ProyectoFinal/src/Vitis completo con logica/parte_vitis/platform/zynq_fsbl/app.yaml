@@ -1,0 +1,4 @@
+domain_path: /home/luciano/Escritorio/Digital_proyecto_principal/parte_vitis/platform/zynq_fsbl/zynq_fsbl_bsp
+app_src_dir: /home/luciano/VIVADO/2025.2/Vitis/data/embeddedsw/lib/sw_apps/zynq_fsbl
+template: zynq_fsbl
+lang: c

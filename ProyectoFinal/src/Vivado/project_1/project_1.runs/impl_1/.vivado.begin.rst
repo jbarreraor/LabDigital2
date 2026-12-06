@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado" Owner="luciano" Host="luciano-Latitude-5420" Pid="46380" HostCore="8" HostMemory="15764664">
+    </Process>
+</ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado" Owner="luciano" Host="luciano-Latitude-5420" Pid="67366" HostCore="8" HostMemory="15764664">
+    </Process>
+</ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado" Owner="luciano" Host="luciano-Latitude-5420" Pid="106314" HostCore="8" HostMemory="15764664">
+    </Process>
+</ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado" Owner="luciano" Host="luciano-Latitude-5420" Pid="128760" HostCore="8" HostMemory="15764664">
+    </Process>
+</ProcessHandle>

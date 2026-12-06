@@ -1,0 +1,33 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.1809",
+   "Default View_TopLeft":"-41,-113",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 5 -x 1490 -y -80 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 5 -x 1490 -y -50 -defaultsOSRD
+preplace portBus gpio_salidas -pg 1 -lvl 0 -x -10 -y 160 -defaultsOSRD -left
+preplace portBus gpio_entradas -pg 1 -lvl 0 -x -10 -y 70 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 2 -x 580 -y -20 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 1 -x 210 -y 40 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 4 -x 1320 -y -210 -defaultsOSRD
+preplace inst rst_ps7_0_50M -pg 1 -lvl 3 -x 980 -y 100 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 4 60 -50 390 -140 780 -140 1170
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 2 1 770 30n
+preplace netloc rst_ps7_0_50M_peripheral_aresetn 1 0 4 70 200 NJ 200 NJ 200 1180
+preplace netloc axi_gpio_0_gpio_io_o 1 0 2 N 160 360J
+preplace netloc gpio2_io_i_0_1 1 0 2 10J 130 350
+preplace netloc axi_smc_M00_AXI 1 0 5 70 -130 NJ -130 NJ -130 NJ -130 1460
+preplace netloc processing_system7_0_DDR 1 2 3 NJ -70 N -70 1460
+preplace netloc processing_system7_0_FIXED_IO 1 2 3 NJ -50 N -50 N
+preplace netloc processing_system7_0_M_AXI_GP0 1 2 2 770J -150 1160
+levelinfo -pg 1 -10 210 580 980 1320 1490
+pagesize -pg 1 -db -bbox -sgen -200 -290 1650 400
+"
+}
+{
+   "da_axi4_cnt":"2",
+   "da_board_cnt":"5",
+   "da_ps7_cnt":"1"
+}

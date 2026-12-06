@@ -1,0 +1,141 @@
+#include <stdio.h>
+#include "xil_printf.h"
+#include "xparameters.h"
+#include "xgpio.h"
+#include "sleep.h"
+#include "xiltimer.h"
+
+// =============================================================================
+// CANALES DEL AXI GPIO
+// =============================================================================
+#define CANAL_SALIDAS     1   // Canal 1: Bus de 8 bits de salida (Pmod JC)
+#define CANAL_ENTRADAS    2   // Canal 2: Bus de 16 bits de entrada (Pmod JD / JE)
+
+// =============================================================================
+// MÁSCARAS DE BITS DE SALIDA (Canal 1 - Pmod JC)
+// =============================================================================
+#define MASK_TRIG         (1 << 0)   // Bit 0: Ultrasonido TRIG (Pin V15 - JC1)
+#define MASK_BOMBA1       (1 << 1)   // Bit 1: Relé Bomba 1     (Pin W15 - JC2)
+#define MASK_BOMBA2       (1 << 2)   // Bit 2: Relé Bomba 2     (Pin T11 - JC3)
+#define MASK_BOMBA3       (1 << 3)   // Bit 3: Relé Bomba 3     (Pin T10 - JC4)
+#define MASK_OLED_SCL     (1 << 4)   // Bit 4: OLED SCL / D0    (Pin W14 - JC7)
+#define MASK_OLED_SDA     (1 << 5)   // Bit 5: OLED SDA / D1    (Pin Y14 - JC8)
+
+// =============================================================================
+// MÁSCARAS DE BITS DE ENTRADA (Canal 2 - Pmod JD)
+// =============================================================================
+#define MASK_ECHO         (1 << 0)   // Bit 0: Ultrasonido ECHO (Pin T14 - JD1)
+#define MASK_CAUDAL1      (1 << 1)   // Bit 1: Caudalímetro 1   (Pin T15 - JD2)
+#define MASK_CAUDAL2      (1 << 2)   // Bit 2: Caudalímetro 2   (Pin P14 - JD3)
+
+// Instancia del controlador GPIO
+XGpio Gpio;
+
+int main()
+{
+    print("\r\n====================================================\r\n");
+    print("   PRUEBA SENSOR ULTRASONICO SR04M-2 EN ZYBO Z7     \r\n");
+    print("   Pines: TRIG -> Pmod JC1 (V15) | ECHO -> Pmod JD1 (T14)\r\n");
+    print("====================================================\r\n\r\n");
+
+    int status;
+    XTime tStart, tEnd;
+    u64 tDelta;
+    double tiempo_us;
+    double distancia_cm;
+
+    // 1. Inicializar el AXI GPIO (Compatible con Vitis Classic y Vitis Unified)
+    #if defined(XPAR_XGPIO_0_BASEADDR)
+        status = XGpio_Initialize(&Gpio, XPAR_XGPIO_0_BASEADDR);
+    #elif defined(XPAR_AXI_GPIO_0_BASEADDR)
+        status = XGpio_Initialize(&Gpio, XPAR_AXI_GPIO_0_BASEADDR);
+    #else
+        status = XGpio_Initialize(&Gpio, XPAR_AXI_GPIO_0_DEVICE_ID);
+    #endif
+
+    if (status != XST_SUCCESS) {
+        xil_printf("ERROR: No se pudo inicializar el periferico AXI GPIO!\r\n");
+        return XST_FAILURE;
+    }
+
+    // 2. Configurar la dirección de los datos en ambos canales
+    // Canal 1: 0x00 -> Los 8 bits configurados como SALIDAS
+    XGpio_SetDataDirection(&Gpio, CANAL_SALIDAS, 0x00);
+
+    // Canal 2: 0xFFFF -> Los 16 bits configurados como ENTRADAS
+    XGpio_SetDataDirection(&Gpio, CANAL_ENTRADAS, 0xFFFF);
+
+    // Asegurar que todas las salidas comiencen en nivel bajo (0)
+    XGpio_DiscreteWrite(&Gpio, CANAL_SALIDAS, 0x00);
+    usleep(50000); // 50 ms para estabilizar la alimentación del sensor
+
+    while(1) {
+        // ---------------------------------------------------------------------
+        // PASO A: Enviar pulso de disparo (TRIG) de 15 microsegundos
+        // ---------------------------------------------------------------------
+        XGpio_DiscreteWrite(&Gpio, CANAL_SALIDAS, MASK_TRIG);
+        usleep(15);
+        XGpio_DiscreteWrite(&Gpio, CANAL_SALIDAS, 0x00);
+
+        // ---------------------------------------------------------------------
+        // PASO B: Esperar a que ECHO pase a nivel ALTO (inicio del eco)
+        // ---------------------------------------------------------------------
+        u32 timeout = 0;
+        while ((XGpio_DiscreteRead(&Gpio, CANAL_ENTRADAS) & MASK_ECHO) == 0) {
+            timeout++;
+            if (timeout > 1000000) {
+                break;
+            }
+        }
+
+        if (timeout > 1000000) {
+            xil_printf("Timeout: No se detecto inicio del pulso ECHO (revisar cables/alimentacion).\r\n");
+            usleep(200000);
+            continue;
+        }
+
+        // Capturar tiempo inicial con el temporizador global del Cortex-A9
+        XTime_GetTime(&tStart);
+
+        // ---------------------------------------------------------------------
+        // PASO C: Esperar a que ECHO vuelva a nivel BAJO (fin del eco)
+        // ---------------------------------------------------------------------
+        timeout = 0;
+        while ((XGpio_DiscreteRead(&Gpio, CANAL_ENTRADAS) & MASK_ECHO) != 0) {
+            timeout++;
+            if (timeout > 1000000) {
+                break;
+            }
+        }
+
+        // Capturar tiempo final
+        XTime_GetTime(&tEnd);
+
+        if (timeout > 1000000) {
+            xil_printf("Timeout: ECHO se quedo en alto (fuera de rango o sin rebote).\r\n");
+            usleep(200000);
+            continue;
+        }
+
+        // ---------------------------------------------------------------------
+        // PASO D: Cálculos de distancia
+        // ---------------------------------------------------------------------
+        tDelta = tEnd - tStart;
+
+        // Convertir ticks del temporizador a microsegundos
+        tiempo_us = ((double)tDelta * 1000000.0) / (double)COUNTS_PER_SECOND;
+
+        // Fórmula acústica: distancia (cm) = tiempo_us / 58.2
+        distancia_cm = tiempo_us / 58.2;
+
+        // ---------------------------------------------------------------------
+        // PASO E: Imprimir resultados por consola UART
+        // ---------------------------------------------------------------------
+        printf("Tiempo: %.1f us | Distancia: %.2f cm\r\n", tiempo_us, distancia_cm);
+
+        // Pausa de 150 ms antes de la siguiente medición
+        usleep(150000);
+    }
+
+    return 0;
+}
