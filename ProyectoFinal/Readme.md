@@ -44,7 +44,7 @@ El proyecto fue pensado como una solución al problema meteorologico denominado 
 ### 3.1 Arquitectura General y Diagrama de Bloques
 
 
-- **Bloques de diseño del procesador en Vidado:** Explicar bloques y conexiones.
+- ** Diagrama de bloques** Este diagrama esta en la diapositiva 6 de la presentación del proyecto
 
 
 ### 3.2 Máquinas de Estados (FSM / ASM) y Diagramas de Flujo
