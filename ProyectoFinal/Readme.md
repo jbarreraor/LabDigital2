@@ -1,6 +1,6 @@
 # Sistema de monitoreo y control de consumo de agua en hogares implementado en FPGA
 
-Sistema de medición y control de agua para el consumoi domestico, implementado en una FPGA Zybo Z7.
+Sistema de medición y control de agua para el consumo domestico, implementado en una FPGA Zybo Z7.
 
 > **Asignatura / Curso:** Electrónica Digital II.  
 > **Grupo / Integrantes:** Juan Esteban Barrera Ortiz, Andrés Herrrera Molina, Juan Sebastian Flores Payares, Luciano Manrique Medina 
@@ -30,11 +30,17 @@ El proyecto fue pensado como una solución al problema meteorologico denominado 
 
 ## 2. Objetivos
 
-### Objetivo General
+### Objetivo general
 
+Diseñar e implementar en FPGA un prototipo para monitorear el consumo de agua y el nivel de almacenamiento en un hogar, capaz de detectar posibles fugas y realizar el corte automático del suministro.
 
-### Objetivos Específicos
+### Objetivos específicos
 
+- Medir diferentes variables del sistema, como el nivel del tanque, el caudal en distintos puntos del circuito hidráulico y el estado de las bombas de distribución, para identificar posibles fugas.
+
+- Monitorear y reportar el nivel del tanque y los caudales registrados por los sensores, implementando una lógica de detección y alerta de fugas a partir de estas mediciones.
+
+- Actuar ante la detección de fugas mediante alertas visuales y auditivas, además de controlar automáticamente las bombas de suministro para evitar la propagación de las fugas y reducir las pérdidas de agua.
 
 ---
 
