@@ -213,10 +213,116 @@ Cuando se detecta una diferencia de caudal igual o superior al **50 %** (`UMBRAL
 
 ## 5. Resultados
 
+El desarrollo del proyecto permitió obtener un prototipo funcional de monitoreo y control del consumo de agua, integrando los diferentes sensores, actuadores y dispositivos de visualización mediante la tarjeta Zybo Z7-10.
+
+Durante el desarrollo se realizaron diferentes pruebas individuales y de integración, con el propósito de verificar el funcionamiento de los componentes, identificar inconsistencias en las mediciones y ajustar los parámetros necesarios para la operación del sistema.
+
+
 ### 5.1 Video de Funcionamiento
 - **Enlace al video:** 
 
 
+### 5.2 Pruebas preliminares y validación de componentes
+
+Inicialmente, se realizaron pruebas individuales de los sensores utilizando Arduino como plataforma de desarrollo. Esta etapa permitió conocer el comportamiento de cada componente, verificar las conexiones eléctricas, interpretar las señales generadas y comprobar su respuesta ante diferentes condiciones de operación, lo que nos permitió descartar errores al conectar en la FPGA.
+
+Para los caudalímetros YF-S201, se verificó la generación de pulsos digitales y su relación con el flujo de agua, observando la variación de la frecuencia ante diferentes condiciones de circulación. Asimismo, se realizaron pruebas con el sensor ultrasónico para comprobar la variación de la distancia medida respecto al nivel de agua del tanque.
+
+Una vez verificado el funcionamiento individual de los sensores, se trasladó la lógica de procesamiento y control a la tarjeta Zybo Z7-10. En la implementación definitiva, Arduino se mantuvo únicamente como buffer de las señales provenientes de los caudalímetros, mientras que el procesamiento de las mediciones, la toma de decisiones y el control del sistema fue realizado por medio del programa diseñado para la FPGA.
+
+Esta metodología permitió realizar una integración progresiva de los componentes, facilitando la identificación de errores y reduciendo la complejidad de las pruebas durante la implementación final.
+
+### 5.3 Integración y calibración del sistema
+
+Durante las pruebas de integración se identificó que las mediciones de los sensores dependen tanto de sus características físicas como de las condiciones particulares del circuito hidráulico. Factores como la capacidad de las bombas, las dimensiones de las tuberías, la ubicación de los sensores y las características del tanque influyen directamente en las variables medidas.
+
+En particular, se observaron diferencias entre las mediciones de los dos caudalímetros, incluso en condiciones normales de circulación. Por esta razón, fue necesario incorporar una compensación experimental de 3 L/min sobre la lectura del segundo caudalímetro cuando este registra un flujo diferente de cero.
+
+Adicionalmente, se incorporó un periodo de estabilización inicial de 10 segundos, con el propósito de permitir que las bombas alcancen condiciones de funcionamiento más estables antes de habilitar la detección de fugas.
+
+Es importante destacar que los parámetros que se establecieron para el diseño presentado no deben considerarse valores universales, ya que fueron establecidos de acuerdo con las características y condiciones de funcionamiento del prototipo desarrollado.
+
+Para implementar el sistema en una instalación hidráulica diferente, sería necesario realizar una calibración previa que permita caracterizar los sensores, establecer las condiciones normales de circulación, determinar los niveles de almacenamiento y definir los umbrales de detección de fugas según las necesidades de la aplicación.
+
+Por lo tanto, uno de los principales resultados del desarrollo fue identificar la importancia de contar con parámetros de control ajustables, que permitan adaptar el sistema a diferentes condiciones de operación sin modificar su estructura general.
+
+### 5.4 Resultados funcionales del prototipo
+
+La integración de los sensores, actuadores y módulos de procesamiento permitió establecer un sistema capaz de responder automáticamente ante diferentes condiciones del circuito hidráulico.
+
+El prototipo permite monitorear simultáneamente los caudales y el nivel de almacenamiento, identificar diferencias significativas entre las mediciones y ejecutar acciones de control sobre las bombas. Además, la incorporación de alertas visuales y auditivas permite informar al usuario sobre las condiciones de operación y la presencia de posibles fugas.
+
+La pantalla OLED y la comunicación UART facilitaron el seguimiento de las variables durante las pruebas, permitiendo observar las mediciones, identificar diferencias entre los sensores y verificar las transiciones de la máquina de estados.
+
+En la siguiente tabla se resume el comportamiento funcional implementado en el sistema:
+
+| Condición de operación | Bombas de circulación | Bomba de llenado | Estado del sistema |
+
+| :--- | :---: | :---: | :--- |
+
+| Estabilización inicial (10 s) | ON | OFF | INICIALIZACIÓN |
+
+| Diferencia de caudal inferior al 50 % | ON | OFF | NORMAL |
+
+| Diferencia de caudal igual o superior al 50 % | OFF | OFF | FUGA DETECTADA |
+
+| Activación de `BTN0` después de una fuga | OFF | ON | LLENANDO |
+
+| Distancia válida igual o inferior a 1.7 cm durante el llenado | ON | OFF | NORMAL |
+
+| Activación de `BTN1` | ON | OFF | NORMAL |
+
+La implementación de estas funcionalidades permite demostrar el alcance del prototipo como una alternativa para el monitoreo y control automatizado de sistemas de distribución de agua a pequeña escala.
+
+### 5.5 Cumplimiento de los objetivos
+
+A partir de las funcionalidades desarrolladas, se estableció la siguiente relación entre los objetivos planteados inicialmente y los resultados de la implementación:
+
+| Objetivo planteado | Resultado de la implementación |
+
+| :--- | :--- |
+
+| Medición del nivel del tanque | Medición de la distancia entre el sensor ultrasónico y la superficie del agua. |
+
+| Medición del caudal en diferentes puntos | Adquisición y procesamiento de las señales digitales de dos caudalímetros YF-S201. |
+
+| Monitoreo del consumo de agua | Cálculo del caudal instantáneo y del volumen acumulado de agua que circula por los sensores. |
+
+| Monitoreo del estado de las bombas | Registro y visualización del estado lógico de activación de los actuadores. |
+
+| Detección de posibles fugas | Comparación porcentual de los caudales mediante un umbral configurable en el código. |
+
+| Generación de alertas visuales y auditivas | Visualización del estado del sistema mediante la pantalla OLED y generación de una alerta sonora mediante el buzzer. |
+
+| Corte automático del suministro | Desactivación automática de las bombas de circulación ante la detección de una posible fuga. |
+
+| Control del almacenamiento de agua | Activación manual y desactivación automática de la bomba de llenado según el nivel establecido. |
+
+De esta manera, el prototipo integra las funcionalidades propuestas en los objetivos iniciales, constituyendo una base para el desarrollo de sistemas de monitoreo y control de agua de mayor alcance.
+
+### 5.6 Limitaciones y posibles mejoras
+
+Aunque el prototipo desarrollado integra las funcionalidades planteadas, durante su implementación se identificaron diferentes aspectos que podrían mejorarse en futuras versiones del sistema:
+
+- **Calibración de los sensores:** realizar una caracterización experimental más detallada de los caudalímetros, utilizando diferentes condiciones de flujo y mediciones de referencia para determinar factores de corrección más precisos.
+
+- **Configuración de parámetros:** permitir que los umbrales de detección de fugas, los niveles de almacenamiento y los factores de calibración puedan modificarse directamente desde una interfaz de usuario, sin necesidad de modificar y recompilar el código fuente.
+
+- **Medición del consumo real:** adaptar la distribución hidráulica y la ubicación de los sensores para diferenciar el volumen de agua recirculado del consumo neto de agua en una instalación doméstica.
+
+-  **Integración de los componentes:** incorporar una etapa dedicada de acondicionamiento de señales que permita prescindir de Arduino como buffer de los caudalímetros, obteniendo un sistema más compacto e independiente.
+
+---
+
 ## 6. Conclusiones
 
+- Se diseñó e implementó un prototipo de monitoreo y control del consumo de agua utilizando la tarjeta Zybo Z7-10, integrando sensores, actuadores y dispositivos de visualización mediante una arquitectura hardware/software desarrollada con Vivado y Vitis. El sistema permite monitorear las principales variables del circuito hidráulico y ejecutar acciones de control ante la detección de posibles fugas.
+
+- Las pruebas individuales realizadas inicialmente mediante Arduino facilitaron la comprensión del funcionamiento de los sensores y permitieron identificar las características de sus señales antes de realizar su integración con la plataforma Zynq. Esta metodología de desarrollo progresivo facilitó la identificación de errores y la implementación definitiva del sistema.
+
+- Durante el desarrollo se evidenció la importancia de realizar una calibración previa de los sensores y establecer los parámetros de control de acuerdo con las características particulares de la instalación hidráulica. Los umbrales de detección de fugas y de nivel de almacenamiento no deben considerarse valores universales, sino parámetros ajustables que permitan adaptar el sistema a diferentes condiciones de funcionamiento.
+
+- La implementación de una máquina de estados finitos permitió organizar la lógica de control del prototipo, facilitando la automatización de las acciones sobre las bombas y la generación de alertas. Asimismo, el proyecto permitió aplicar diferentes conceptos estudiados durante el curso de Electrónica Digital II, como la detección de flancos, el manejo de registros, la temporización digital, los protocolos de comunicación y la integración entre el sistema de procesamiento y la lógica programable.
+
+- Finalmente, el prototipo desarrollado constituye una aproximación al uso de sistemas embebidos y plataformas FPGA para el aprovechamiento eficiente de los recursos hídricos. Aunque existen aspectos por mejorar relacionados con la precisión de las mediciones, la sensibilidad de detección y la seguridad del sistema, su arquitectura modular permite incorporar nuevas funcionalidades y adaptar su funcionamiento a aplicaciones de mayor escala
 
