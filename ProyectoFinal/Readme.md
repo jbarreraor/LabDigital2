@@ -67,7 +67,7 @@ Diseñar e implementar en FPGA un prototipo para monitorear el consumo de agua y
 - **Diagrama FSM** `IDLE`, `INIT`, `PROCESS`, `DONE` 
 - **Diagrama de flujo del software (Vitis):**
 
-- ![Diagrama de bloques de flujo de software.](img/Diagrama_flujo.jpeg)
+![Diagrama de bloques de flujo de software.](img/Diagrama_flujo.jpeg)
 
 - *Figura 2. Diagrama de bloques de flujo de software.*
 
