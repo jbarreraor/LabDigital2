@@ -68,13 +68,13 @@ Diseñar e implementar en FPGA un prototipo para monitorear el consumo de agua y
 
 ![Diagrama de máquina de estados.](img/Diagrama_FSM.jpeg)
 
-*Figura 1.Diagrama de máquina de estados.*
-- 
+*Figura 2. Diagrama de máquina de estados.*
+
 - **Diagrama de flujo del software (Vitis):**
 
 ![Diagrama de bloques de flujo de software.](img/Diagrama_flujo.jpeg)
 
-- *Figura 2. Diagrama de bloques de flujo de software.*
+*Figura 3. Diagrama de bloques de flujo de software.*
 
 ---
 
@@ -86,11 +86,11 @@ La implementación del sistema se dividió en dos etapas, siguiendo un flujo de 
 
 El diseño de hardware se desarrolló en Vivado mediante **IP Integrator** (el proyecto está ubicado en [`src/Vivado/project_1`](src/Vivado/project_1/project_1.xpr)), utilizando el Block Design [`SR04M_ULTRA.bd`](src/Vivado/project_1/project_1.srcs/sources_1/bd/SR04M_ULTRA/SR04M_ULTRA.bd). La ventaja de usar eso es que, a diferencia de los diseños puramente en RTL, en este proyecto no fue necesario implementar módulos personalizados en Verilog para temporización o manejo de periféricos, ya que el diagrama de bloques es justamente para conectar el sistema de procesamiento ARM con la lógica programable únicamente a través de un controlador GPIO de doble canal mapeado en memoria.
 
-A continuación, en la Figura 2 se observa el diagrama de bloques final de la arquitectura:
+A continuación, en la Figura 4 se observa el diagrama de bloques final de la arquitectura:
 
 ![Arquitectura de hardware implementada en Vivado](img/arquitectura_vivado.jpeg)
 
-*Figura 2. Diagrama de bloques de la arquitectura SoC implementada en Vivado mediante IP Integrator.*
+*Figura 4. Diagrama de bloques de la arquitectura SoC implementada en Vivado mediante IP Integrator.*
 
 En el bloque `axi_gpio_0` fue donde se definieron los pines GPIO a usar; al final se decidió separar los canales de entrada de los de salida, por lo que se configuró de la siguiente manera:
 
@@ -143,7 +143,7 @@ La lógica en C de este apartado se encuentra en [`src/lógica en C/`](src/l%C3%
 
 A partir del archivo [`SR04M_ag.xsa`](src/SR04M_ag.xsa) se creó la plataforma *standalone* en **Vitis Unified IDE 2025.2** para el núcleo `ps7_cortexa9_0` (`platform`) junto con el componente de aplicación `app_component`. Cabe resaltar que el software fue estructurado de forma modular separando cada parte del mapeo de hardware, los controladores de cada periférico y la lógica de control principal.
 
-#### Explicación estructura modular implementada
+#### Explicación de la estructura modular implementada
 
 - [`config_pines.h`](src/l%C3%B3gica%20en%20C/config_pines.h): Acá se concentran los identificadores de canal del `AXI GPIO` (`CANAL_SALIDAS = 1`, `CANAL_ENTRADAS = 2`), las máscaras de bits para cada sensor, actuador, línea I2C y pulsador, también se definen las constantes de umbral de la máquina de estados (`UMBRAL_FUGA_PORCENTAJE = 50.0f`, `UMBRAL_NIVEL_LLENO_CM = 1.7f` y `UMBRAL_CAUDAL_MINIMO_LPM = 0.05f`).
   
