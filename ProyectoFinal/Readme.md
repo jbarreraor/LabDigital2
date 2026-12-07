@@ -236,7 +236,7 @@ Durante el desarrollo se realizaron diferentes pruebas individuales y de integra
 
 
 ### 5.1 Video de Funcionamiento
-- **Enlace al video:** 
+- **[Ver video](https://youtu.be/gdgVUwPAqds)** 
 
 
 ### 5.2 Pruebas preliminares y validación de componentes
