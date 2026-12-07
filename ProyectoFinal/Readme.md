@@ -64,7 +64,12 @@ Diseñar e implementar en FPGA un prototipo para monitorear el consumo de agua y
 
 
 
-- **Diagrama FSM** `IDLE`, `INIT`, `PROCESS`, `DONE` 
+- **Diagrama FSM**
+
+![Diagrama de máquina de estados.](img/Diagrama_FSM.jpeg)
+
+*Figura 1.Diagrama de máquina de estados.*
+- 
 - **Diagrama de flujo del software (Vitis):**
 
 ![Diagrama de bloques de flujo de software.](img/Diagrama_flujo.jpeg)
